@@ -1,14 +1,21 @@
 package ru.student.lab1
-// Лабораторная работа №1
+
 import android.app.Activity
 import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
 import android.widget.TextView
-import android.widget.Toast
 
 class MainActivity : Activity() {
+
     private val processor = LongestWordsProcessor()
+
+    // Входные данные заданы в коде
+    private val sourceText =
+        "Функциональное программирование помогает разделять обработку данных " +
+                "и интерфейс приложения. Алгоритмы должны быть понятными, " +
+                "проверяемыми и повторно используемыми. Kotlin предоставляет " +
+                "удобные средства для работы с коллекциями и текстом."
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -18,20 +25,15 @@ class MainActivity : Activity() {
         val processButton = findViewById<Button>(R.id.processButton)
         val resultText = findViewById<TextView>(R.id.resultText)
 
+        inputText.setText(sourceText)
+
         processButton.setOnClickListener {
-            val text = inputText.text.toString()
-            if (text.isBlank()) {
-                Toast.makeText(this, "Сначала введите текст", Toast.LENGTH_SHORT).show()
-                resultText.text = "Нет текста для обработки."
+            val words = processor.findFiveLongestWords(inputText.text.toString())
+
+            resultText.text = if (words.isEmpty()) {
+                "Слова в тексте не найдены"
             } else {
-                val words = processor.findFiveLongestWords(text)
-                resultText.text = if (words.isEmpty()) {
-                    "В тексте не найдено слов."
-                } else {
-                    words.mapIndexed { index, word ->
-                        "${index + 1}. $word — ${word.length} симв."
-                    }.joinToString(separator = "\n")
-                }
+                words.joinToString(separator = "\n")
             }
         }
     }

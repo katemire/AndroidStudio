@@ -1,13 +1,14 @@
 package ru.student.lab1
 
 class LongestWordsProcessor {
-    fun findFiveLongestWords(text: String): List<String> {
-        return text
-            .lowercase()
-            .split(Regex("[^\\p{L}\\p{N}]+"))
-            .filter { word -> word.isNotBlank() }
+
+    // Возвращает 5 самых длинных слов текста (без повторов), от длинных к коротким
+    fun findFiveLongestWords(text: String): List<String> =
+        Regex("\\p{L}+")
+            .findAll(text)
+            .map { it.value.lowercase() }
             .distinct()
-            .sortedWith(compareByDescending<String> { it.length }.thenBy { it })
+            .sortedByDescending { it.length }
             .take(5)
-    }
+            .toList()
 }
